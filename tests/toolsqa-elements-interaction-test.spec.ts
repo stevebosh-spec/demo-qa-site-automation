@@ -157,7 +157,7 @@ test.describe("Web tables automation tests", () => {
     // Enter a random address using FAKER
     await page.getByRole("textbox", { name: "Current Address" }).fill(randomAddress);
 
-    // Select state and city from dropdowns....standard dropdwon technique -
+    // Select state and city from dropdowns....standard dropdown technique - 
     await page.locator('#state > .css-13cymwt-control > .css-hlgwow > .css-19bb58m').click();
     await page.getByRole('option', { name: 'NCR' }).click();
     await page.locator('#city > .css-13cymwt-control > .css-hlgwow > .css-19bb58m').click();
