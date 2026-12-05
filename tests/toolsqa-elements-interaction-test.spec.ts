@@ -82,10 +82,9 @@ test.describe("Web tables automation tests", () => {
     await expect(page.getByText("You have done a right click")).toBeVisible();
     page.reload();
     // assert page has reloaded and the button is visible again
-    await expect(
-      page.getByRole("button", { name: "Click Me", exact: true }),
-    ).toBeVisible();
-    await page.getByRole("button", { name: "Click Me", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Click Me", exact: true })).toBeVisible();
+    // click on the 'click me' button -
+    await page.getByRole('button', { name: 'Click Me', exact: true }).click();
     // Assert 'click me' button has been clicked by confirming the text on the page
     await expect(page.getByText("You have done a dynamic click")).toBeVisible();
   });
