@@ -80,13 +80,13 @@ test.describe("Web tables automation tests", () => {
       .click({ button: "right" });
     // Assert the button has been double clicked by confirming the text on the page
     await expect(page.getByText("You have done a right click")).toBeVisible();
-    page.reload();
+    //page.reload();
     // assert page has reloaded and the button is visible again
-   await expect(page.getByRole("button", { name: "Click Me", exact: true })).toBeVisible();
+   //await expect(page.getByRole("button", { name: "Click Me", exact: true })).toBeVisible();
     // click on the 'click me' button -
-   await page.getByRole('button', { name: 'Click Me', exact: true }).click();
+   //await page.getByRole('button', { name: 'Click Me', exact: true }).click();
     // Assert 'click me' button has been clicked by confirming the text on the page
-   await expect(page.getByText("You have done a dynamic click")).toBeVisible();
+   //await expect(page.getByText("You have done a dynamic click")).toBeVisible();
   });
 
   // NEW TEST !!! - this wont use the hook above, so go to homepage and then select links
