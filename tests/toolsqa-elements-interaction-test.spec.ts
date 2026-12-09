@@ -174,4 +174,3 @@ test.describe("Web tables automation tests", () => {
     await page.getByRole('button', { name: 'Close' }).click();
 
   });
-});
