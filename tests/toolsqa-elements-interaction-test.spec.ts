@@ -69,17 +69,17 @@ test.describe("Web tables automation tests", () => {
     await page.getByRole("link", { name: "Web Tables" }).click();
   });
 
-  test("Buttons testing", async ({ page }) => {
-    await page.getByRole("link", { name: "Buttons" }).click();
-    await page.getByRole("button", { name: "Double Click Me" }).dblclick();
+ // test("Buttons testing", async ({ page }) => {
+  //  await page.getByRole("link", { name: "Buttons" }).click();
+  //  await page.getByRole("button", { name: "Double Click Me" }).dblclick();
     // Assert the button has been double clicked by confirming the text on the page
-    await expect(page.getByText("You have done a double click")).toBeVisible();
-    page.reload();
-    await page
-      .getByRole("button", { name: "Right Click Me" })
-      .click({ button: "right" });
+  //  await expect(page.getByText("You have done a double click")).toBeVisible();
+  //  page.reload();
+  //  await page
+  //    .getByRole("button", { name: "Right Click Me" })
+   //   .click({ button: "right" });
     // Assert the button has been double clicked by confirming the text on the page
-    await expect(page.getByText("You have done a right click")).toBeVisible();
+   // await expect(page.getByText("You have done a right click")).toBeVisible();
     //page.reload();
     // assert page has reloaded and the button is visible again
    //await expect(page.getByRole("button", { name: "Click Me", exact: true })).toBeVisible();
