@@ -74,11 +74,11 @@ test.describe("Web tables automation tests", () => {
   await page.getByRole("button", { name: "Double Click Me" }).dblclick();
     // Assert the button has been double clicked by confirming the text on the page
   await expect(page.getByText("You have done a double click")).toBeVisible();
-  page.reload();
+  //page.reload();
   await page.getByRole("button", { name: "Right Click Me" }).click({ button: "right" });
   // Assert the button has been double clicked by confirming the text on the page
   await expect(page.getByText("You have done a right click")).toBeVisible();
-  page.reload();
+ // page.reload();
     // assert page has reloaded and the button is visible again
   await expect(page.getByRole("button", { name: "Click Me", exact: true })).toBeVisible();
     // click on the 'click me' button -
@@ -88,7 +88,8 @@ test.describe("Web tables automation tests", () => {
   });
 
   // NEW TEST !!! - this wont use the hook above, so go to homepage and then select links
-  test("Student Reg' form E2E test - has text fields, radio buttons, checkboxes, date pickers, file uploads and dropdown menus", async ({page,}) => {
+ // NEW TEST !!! - this wont use the hook above, so go to homepage and then select links
+  test("Student Reg' form E2E test", async ({page,}) => {
 
     // create a Const for the first and last names -
     const randomName = faker.person.firstName()
@@ -116,13 +117,16 @@ test.describe("Web tables automation tests", () => {
 
     await page.getByRole("textbox", { name: "First Name" }).fill("FIRST_NAME_TESTING");
     await page.getByRole("textbox", { name: "Last Name" }).fill("LAST_NAME_TESTING");
+    
     //Assert values have been entered and are displaying
     await expect(page.locator('[id="firstName"]')).toHaveValue("FIRST_NAME_TESTING");
     await expect(page.locator('[id="lastName"]')).toHaveValue("LAST_NAME_TESTING");
     await page.getByRole("textbox", { name: "name@example.com" }).fill("thisisanemailtest@tester.com");
+    
     // Assert text entered into email field is displaying
     await expect(page.locator('[id="userEmail"]')).toHaveValue("thisisanemailtest@tester.com");
-     //radio button selector - ensure all options can be selected...then, pick final one
+    
+    //radio button selector - ensure all options can be selected...then, pick final one
     await page.getByRole("radio", { name: "Male", exact: true }).click();
     await page.getByRole("radio", { name: "Female", exact: true }).click();
     await page.getByRole("radio", { name: "Other", exact: true }).click();
