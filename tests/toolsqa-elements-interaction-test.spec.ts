@@ -87,7 +87,6 @@ test.describe("Web tables automation tests", () => {
   await expect(page.getByText("You have done a dynamic click")).toBeVisible();
   });
 
-  // NEW TEST !!! - this wont use the hook above, so go to homepage and then select links
  // NEW TEST !!! - this wont use the hook above, so go to homepage and then select links
   test("Student Reg' form E2E test", async ({page,}) => {
 
